@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:food_app/core/constants/app_bar_main.dart';
-import 'package:food_app/features/data/foods.dart';
 import 'package:food_app/widgets/categories/category_header.dart';
-import 'package:food_app/widgets/general/food_card.dart';
 import 'package:food_app/widgets/general/restaurant_card_detail.dart';
 
 class RestaurantDetails extends StatefulWidget {
@@ -37,7 +35,7 @@ class _RestaurantDetailsState extends State<RestaurantDetails> {
               buttonText: 'Vê todos',
             ),
             SizedBox(height: 10),
-            GridView.builder(
+           /*  GridView.builder(
               padding: const EdgeInsets.all(16),
               shrinkWrap: true,
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -61,7 +59,7 @@ class _RestaurantDetailsState extends State<RestaurantDetails> {
                       ),
                 );
               },
-            ),
+            ), */
           ],
         ),
       ),
