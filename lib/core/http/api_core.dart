@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ApiCore {
-  static const String baseUrl = 'http://localhost:81/api';
+  static const String baseUrl = 'http://192.168.0.191:81/api';
   static const String tokenKey = 'auth_token';
 
   static final ApiCore _instance = ApiCore._internal();
@@ -20,6 +20,14 @@ class ApiCore {
         headers: {'Accept': 'application/json'},
       ),
     );
+
+    // Habilitar em caso de Debug
+    /* dio.interceptors.add(LogInterceptor(
+      requestBody: true, // Imprime o corpo da requisição
+      responseBody: true, // Imprime o corpo da resposta
+      requestHeader: true, // Imprime cabeçalhos da requisição
+      responseHeader: true, // Imprime cabeçalhos da resposta
+    )); */
 
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) async {

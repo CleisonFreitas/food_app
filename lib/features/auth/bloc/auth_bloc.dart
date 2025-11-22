@@ -7,7 +7,7 @@ import 'auth_event.dart';
 import 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  final authService = getIt<AuthService>();
+  final _authService = getIt<AuthService>();
 
   AuthBloc() : super(const AuthState()) {
     on<AuthInitialize>(_onInitialize);
@@ -29,7 +29,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
 
     try {
-      final valid = await authService.me();
+      final valid = await _authService.me();
       if (valid) {
         emit(
           state.copyWith(
@@ -54,14 +54,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(state.copyWith(status: AuthStatusEnum.checking, errorMessage: null));
 
     try {
-      await authService.login(event.email, event.senha);
+      await _authService.login(event.email, event.senha);
       emit(state.copyWith(status: AuthStatusEnum.authenticated));
     } on DioException catch (e) {
       final data = e.response?.data;
       emit(
         state.copyWith(
           status: AuthStatusEnum.unauthenticated,
-          errorMessage: data['message'],
+          errorMessage: data['message'] ?? e.toString(),
         ),
       );
     }
